@@ -33,11 +33,11 @@ jobs:
           NODE_LINK: ${{ secrets.NODE_LINK }}
         run: |
           pwsh -NoProfile -ExecutionPolicy Bypass -File ./setup_proxy.ps1
-      - name: Upload sing-box config
-        uses: actions/upload-artifact@v4
-        with:
-          name: sing-box-config
-          path: ./sing-box-config.json
+#      - name: Upload sing-box config
+#        uses: actions/upload-artifact@v4
+#        with:
+#          name: sing-box-config
+#          path: ./sing-box-config.json
 
       - name: 🚀 运行续期脚本
         env:
