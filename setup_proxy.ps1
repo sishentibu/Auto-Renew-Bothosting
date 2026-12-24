@@ -303,7 +303,16 @@ switch ($type) {
     }
     "trojan" {
         $outbound.password = $password
-        $outbound.transport = @{ type = $ttype; path = $tpath; headers = @{ Host = $thost } }
+
+        # raw/tcp 对应 sing-box 默认 TCP，不生成 transport
+        if ($ttype -notin @("raw", "tcp")) {
+            $outbound.transport = @{
+                type    = $ttype
+                path    = $tpath
+                headers = @{ Host = $thost }
+            }
+        }
+
         $outbound.tls = @{
             enabled     = $true
             server_name = $sni
