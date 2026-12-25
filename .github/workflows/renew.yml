@@ -33,34 +33,35 @@ jobs:
           NODE_LINK: ${{ secrets.NODE_LINK }}
         run: |
           pwsh -NoProfile -ExecutionPolicy Bypass -File ./setup_proxy.ps1
-#      - name: Upload sing-box config
-#        uses: actions/upload-artifact@v4
-#        with:
-#          name: sing-box-config
-#          path: ./sing-box-config.json
 
-      - name: 🚀 运行续期脚本
-        env:
-          EMAIL: ${{ secrets.EMAIL }}
-          PASSWORD: ${{ secrets.PASSWORD }}
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          PYTHONUTF8: "1"
-          PYTHONIOENCODING: "utf-8"
-        run: |
-          python app.py
-
-      - name: 📤 上传 Turnstile 调试截图
-        if: always()
+      - name: Upload sing-box config
         uses: actions/upload-artifact@v4
         with:
-          name: turnstile-debug
-          path: |
-            turnstile_debug.png
-            turnstile_after.png
-            turnstile_failed.png
-          if-no-files-found: ignore
+          name: sing-box-config
+          path: ./sing-box-config.json
 
+#      - name: 🚀 运行续期脚本
+#        env:
+#          EMAIL: ${{ secrets.EMAIL }}
+#          PASSWORD: ${{ secrets.PASSWORD }}
+#          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+#          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+#          PYTHONUTF8: "1"
+#          PYTHONIOENCODING: "utf-8"
+#        run: |
+#          python app.py
+#
+#      - name: 📤 上传 Turnstile 调试截图
+#        if: always()
+#        uses: actions/upload-artifact@v4
+#        with:
+#          name: turnstile-debug
+#          path: |
+#            turnstile_debug.png
+#            turnstile_after.png
+#            turnstile_failed.png
+#          if-no-files-found: ignore
+#
       - name: 🧽 清理进程和临时文件
         if: always()
         shell: pwsh
